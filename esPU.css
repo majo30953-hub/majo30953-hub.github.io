@@ -1,0 +1,63 @@
+body{
+    background: #ffeef5;
+    font-family: Arial;
+    text-align: center;
+    color: #5a2a3a;
+    margin: 0;
+    padding: 15px;
+}
+h1{ color: #e75480; }
+input{
+    padding: 10px;
+    border-radius: 15px;
+    border: 1px solid #ffb3cd;
+    width: 220px;
+}
+button{
+    background: #e75480;
+    color: white;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 15px;
+    cursor: pointer;
+    margin: 3px;
+}
+button:hover{ background: #ff8fab; }
+.peluche{
+    background: white;
+    display: inline-block;
+    padding: 15px;
+    margin: 10px;
+    border-radius: 20px;
+    width: 210px;
+    vertical-align: top;
+}
+.peluche img{
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+.peluche.seleccionado{ border: 3px solid #e75480; }
+#contacto{
+    background: white;
+    display: none;
+    padding: 15px;
+    border-radius: 20px;
+    margin: 15px auto;
+    width: 250px;
+}
+#contacto img{
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin: 5px;
+    cursor: pointer;
+}
+#carrito{
+    background: white;
+    display: inline-block;
+    padding: 15px 30px;
+    border-radius: 20px;
+    text-align: left;
+}

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Puchin - Peluches</title>
+<link rel="stylesheet" href="esPU.css">
+</head>
+<body>
+
+<h1> PUCHIN </h1>
+<p>Elige tu peluche favorito</p>
+
+<!-- BUSCADOR -->
+<input type="text" id="buscador" placeholder="Buscar peluche... 🔍" onkeyup="buscar()">
+<br><br>
+
+<!-- CONTACTO -->
+<button onclick="mostrarContacto()">Contacto 📞</button>
+<div id="contacto">
+    <p><b>Síguenos en:</b></p>
+    <img src="tiktok.png" onclick="alert('TikTok de Puchin ')">
+    <img src="whats.png" onclick="alert('WhatsApp de Puchin ')">
+    <img src="insta.png" onclick="alert('Instagram de Puchin ')">
+    <p>Toca un icono</p>
+</div>
+
+<hr>
+
+<!-- CATALOGO -->
+<div id="catalogo">
+    <div class="peluche" onclick="seleccionar(this)">
+        <img src="gatitoregordete.jpg">
+        <h3>Gatito Bolita</h3>
+        <p>$299</p>
+        <button onclick="comprar('Gatito Bolita', 299); event.stopPropagation();">Comprar 💗</button>
+    </div>
+
+    <div class="peluche" onclick="seleccionar(this)">
+        <img src="zorritobebe.jpg">
+        <h3>Zorrito</h3>
+        <p>$259</p>
+        <button onclick="comprar('Zorrito', 259); event.stopPropagation();">Comprar 💗</button>
+    </div>
+
+    <div class="peluche" onclick="seleccionar(this)">
+        <img src="peluchepanda.jpg">
+        <h3>Pandita</h3>
+        <p>$320</p>
+        <button onclick="comprar('Pandita', 320); event.stopPropagation();">Comprar 💗</button>
+    </div>
+
+    <div class="peluche" onclick="seleccionar(this)">
+        <img src="peluchekoala.jpg">
+        <h3>Koalita</h3>
+        <p>$279</p>
+        <button onclick="comprar('Koalita', 279); event.stopPropagation();">Comprar 💗</button>
+    </div>
+
+    <div class="peluche" onclick="seleccionar(this)">
+        <img src="pelucheestrells.jpg">
+        <h3>Estrellita</h3>
+        <p>$149</p>
+        <button onclick="comprar('Estrellita', 149); event.stopPropagation();">Comprar 💗</button>
+    </div>
+
+    <div class="peluche" onclick="seleccionar(this)">
+        <img src="pelucheconejp.jpg">
+        <h3>Conejita Rosa</h3>
+        <p>$289</p>
+        <button onclick="comprar('Conejita Rosa', 289); event.stopPropagation();">Comprar 💗</button>
+    </div>
+
+    <div class="peluche" onclick="seleccionar(this)">
+        <img src="pelucheclasico.jpg">
+        <h3>Osito Café</h3>
+        <p>$350</p>
+        <button onclick="comprar('Osito Café', 350); event.stopPropagation();">Comprar 💗</button>
+    </div>
+</div>
+
+<hr>
+<h2>🛒 Tu carrito</h2>
+<ul id="carrito"></ul>
+<p id="total"><b>Total: $0</b></p>
+<button onclick="borrarTodo()">Borrar todo 🗑️</button>
+<br><br>
+<a href="Puvhin.html"><button>Volver a la portada</button></a>
+
+<script>
+let total = 0;
+
+function seleccionar(caja){
+    let todos = document.getElementsByClassName("peluche");
+    for(let i=0; i<todos.length; i++){ todos[i].classList.remove("seleccionado"); }
+    caja.classList.add("seleccionado");
+}
+
+function comprar(nombre, precio){
+    let lista = document.getElementById("carrito");
+    let item = document.createElement("li");
+    item.textContent = nombre + " - $" + precio + " ";
+    let btn = document.createElement("button");
+    btn.textContent = "❌";
+    btn.onclick = function(){ borrarUno(item, precio); };
+    item.appendChild(btn);
+    lista.appendChild(item);
+    total = total + precio;
+    document.getElementById("total").textContent = "Total: $" + total;
+    alert("¡Agregaste " + nombre + "! 🧸");
+}
+
+function borrarUno(item, precio){
+    item.remove();
+    total = total - precio;
+    document.getElementById("total").textContent = "Total: $" + total;
+}
+
+function borrarTodo(){
+    document.getElementById("carrito").innerHTML = "";
+    total = 0;
+    document.getElementById("total").textContent = "Total: $0";
+    alert("Carrito borrado 🗑️");
+}
+
+function buscar(){
+    let texto = document.getElementById("buscador").value.toLowerCase();
+    let peluches = document.getElementsByClassName("peluche");
+    for(let i=0; i<peluches.length; i++){
+        let nombre = peluches[i].getElementsByTagName("h3")[0].textContent.toLowerCase();
+        if(nombre.includes(texto)){ peluches[i].style.display = "inline-block"; }
+        else { peluches[i].style.display = "none"; }
+    }
+}
+
+function mostrarContacto(){
+    let c = document.getElementById("contacto");
+    if(c.style.display == "none" || c.style.display == ""){ c.style.display = "block"; }
+    else { c.style.display = "none"; }
+}
+</script>
+
+</body>
+</html>
